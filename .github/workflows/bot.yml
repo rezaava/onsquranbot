@@ -4,6 +4,10 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+  actions: write
+
 concurrency:
   group: telegram-bot
   cancel-in-progress: false
@@ -13,8 +17,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          token: ${{ secrets.PAT }}
 
       - uses: actions/setup-python@v5
         with:
@@ -90,7 +92,7 @@ jobs:
         if: success()
         run: |
           curl -X POST \
-            -H "Authorization: token ${{ secrets.PAT }}" \
+            -H "Authorization: token ${{ github.token }}" \
             -H "Accept: application/vnd.github.v3+json" \
             https://api.github.com/repos/${{ github.repository }}/actions/workflows/bot.yml/dispatches \
             -d '{"ref":"main"}'
